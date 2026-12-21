@@ -1,0 +1,560 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Calibri", "Segoe UI", Arial, sans-serif;
+  background-color: #e5e7eb;
+  color: #1f2937;
+  line-height: 1.4;
+  padding: 20px 0 40px 0;
+}
+
+.cv-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  padding: 0 12px;
+}
+
+#cv-content {
+  width: 210mm;
+  margin: 0 auto;
+}
+
+/* A4 Page Container */
+.page {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto 24px auto;
+  background: #ffffff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  display: grid;
+  grid-template-columns: 38% 62%;
+  overflow: hidden;
+  position: relative;
+}
+
+.page:last-child {
+  margin-bottom: 0;
+}
+
+/* Clean layout adjustments while exporting to PDF */
+#cv-content.exporting .page {
+  margin: 0 !important;
+  box-shadow: none !important;
+  height: 296mm !important;
+  min-height: 296mm !important;
+}
+
+#cv-content.exporting .page-break {
+  page-break-after: always;
+}
+
+/* Left Sidebar */
+.sidebar {
+  background-color: #b9d1ea;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Top Curved Blue Banner (Page 1) */
+.top-banner {
+  background: linear-gradient(135deg, #2d5aa9 0%, #4472c4 100%);
+  height: 115px;
+  border-bottom-left-radius: 50% 35px;
+  border-bottom-right-radius: 50% 35px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 14px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.top-banner h1 {
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* Decorative corner accents in header */
+.corner-star {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 24px;
+  height: 24px;
+  background: #d92b2b;
+  clip-path: polygon(
+    50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%,
+    50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%
+  );
+}
+
+.corner-dots {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  display: grid;
+  grid-template-columns: repeat(2, 6px);
+  gap: 4px;
+}
+
+.corner-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1.5px solid #111827;
+  background: #ffffff;
+}
+
+/* Circular Profile Photo */
+.profile-pic-wrapper {
+  width: 138px;
+  height: 138px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin: -66px auto 18px auto;
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
+}
+
+.profile-pic-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.sidebar-content {
+  padding: 0 22px 24px 22px;
+  font-size: 12.5px;
+}
+
+.sidebar-section {
+  margin-bottom: 22px;
+}
+
+.section-heading-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.section-heading-left h2 {
+  font-size: 15px;
+  color: #2f5597;
+  text-decoration: underline;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.section-heading-left.normal-case h2 {
+  text-transform: none;
+  text-decoration: none;
+}
+
+.icon-circle {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: #111827;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.icon-plain {
+  width: 22px;
+  height: 22px;
+  color: #1f2937;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.detail-list p {
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: #111827;
+}
+
+.detail-list strong {
+  font-weight: 700;
+}
+
+.phone-indent {
+  padding-left: 108px;
+}
+
+.address-block {
+  font-style: italic;
+  margin-bottom: 10px;
+  line-height: 1.45;
+  font-size: 12px;
+}
+
+.address-label {
+  font-style: normal;
+  font-size: 12px;
+  margin-bottom: 2px;
+}
+
+.diamond-list {
+  list-style: none;
+  padding-left: 16px;
+}
+
+.indented-list {
+  padding-left: 48px;
+}
+
+.diamond-list li {
+  position: relative;
+  margin-bottom: 4px;
+  font-size: 12.5px;
+}
+
+.diamond-list li::before {
+  content: "❖";
+  position: absolute;
+  left: -16px;
+  color: #1f2937;
+  font-size: 11px;
+}
+
+.hobbies-box .section-heading-left {
+  padding-left: 14px;
+}
+
+.hobbies-box .diamond-list {
+  font-weight: 700;
+}
+
+/* Main Right Content */
+.main {
+  background-color: #f8fafc;
+  padding: 20px 28px 28px 28px;
+  font-size: 13px;
+}
+
+.page-two-main {
+  padding-top: 24px;
+}
+
+.main-section {
+  margin-bottom: 22px;
+}
+
+.section-heading-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.achievement-heading {
+  padding-left: 16px;
+}
+
+.section-heading-right h2 {
+  font-size: 15.5px;
+  color: #2f5597;
+  text-decoration: underline;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.profile-text {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #111827;
+  text-align: left;
+}
+
+.profile-text em {
+  color: #1e40af;
+  font-style: italic;
+}
+
+/* Education Table */
+.edu-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.edu-table th {
+  background-color: #000000;
+  color: #ffffff;
+  text-align: left;
+  padding: 6px 8px;
+  font-weight: 700;
+  border: 1px solid #4b5563;
+  text-transform: uppercase;
+  font-size: 11.5px;
+}
+
+.edu-table td {
+  background-color: #d9d9d9;
+  padding: 6px 8px;
+  border: 1px solid #6b7280;
+  vertical-align: top;
+  font-weight: 700;
+  color: #111827;
+}
+
+/* Employment & Internships */
+.role-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 10px;
+}
+
+.job-block {
+  margin-bottom: 16px;
+}
+
+.job-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  color: #2b7bb9;
+  font-size: 13.5px;
+  margin-bottom: 6px;
+}
+
+.job-header span.duration {
+  font-style: italic;
+  padding-right: 30px;
+}
+
+.job-sublist {
+  list-style: none;
+  padding-left: 22px;
+}
+
+.job-sublist > li {
+  position: relative;
+  margin-bottom: 6px;
+}
+
+.job-sublist > li::before {
+  content: "▪";
+  position: absolute;
+  left: -14px;
+  color: #111827;
+}
+
+.check-list {
+  list-style: none;
+  padding-left: 36px;
+  margin-top: 4px;
+}
+
+.check-list li {
+  position: relative;
+  margin-bottom: 3px;
+}
+
+.check-list li::before {
+  content: "✓";
+  position: absolute;
+  left: -18px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.internship-block {
+  padding-left: 28px;
+}
+
+.internship-block .role-title {
+  margin-left: 16px;
+  margin-bottom: 8px;
+}
+
+.arrow-list {
+  list-style: none;
+  padding-left: 16px;
+}
+
+.arrow-list li {
+  position: relative;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+.arrow-list li::before {
+  content: "➢";
+  position: absolute;
+  left: -18px;
+  color: #111827;
+  font-size: 12px;
+}
+
+.highlight-blue {
+  color: #2b7bb9;
+  font-style: italic;
+}
+
+/* Page 2 Specific */
+.divider {
+  border: none;
+  border-top: 1px solid #cbd5e1;
+  margin: 28px 0;
+}
+
+.achievement-text {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #111827;
+  padding-left: 12px;
+}
+
+.achievement-highlight {
+  color: #2b7bb9;
+}
+
+.ref-intro {
+  color: #2f5597;
+  font-size: 13.5px;
+  margin-bottom: 24px;
+}
+
+.ref-list {
+  list-style: none;
+  padding-left: 18px;
+}
+
+.ref-item {
+  position: relative;
+  margin-bottom: 24px;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.ref-item::before {
+  content: "❖";
+  position: absolute;
+  left: -18px;
+  top: 0;
+  color: #111827;
+}
+
+.ref-item .name {
+  font-weight: 700;
+}
+
+.ref-item .phone-label,
+.ref-item .email-label {
+  color: #2b7bb9;
+  font-weight: 600;
+}
+
+.ref-item a {
+  color: #2563eb;
+  text-decoration: underline;
+}
+
+.dark-text {
+  color: #111827;
+}
+
+.ref-indent {
+  padding-left: 55px;
+}
+
+.ref-indent-sm {
+  padding-left: 18px;
+}
+
+.ref-indent-lg {
+  padding-left: 85px;
+}
+
+/* Download Button Bar at Bottom */
+.download-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+}
+
+.download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #2d5aa9 0%, #3b6fc9 100%);
+  color: #ffffff;
+  border: none;
+  padding: 12px 26px;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: inherit;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(45, 90, 169, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.download-btn:hover {
+  background: linear-gradient(135deg, #1e4285 0%, #2d5aa9 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(45, 90, 169, 0.45);
+}
+
+.download-btn:active {
+  transform: translateY(0);
+}
+
+.download-btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+/* Print Styles */
+@media print {
+  body {
+    background: none;
+    padding: 0;
+  }
+
+  .cv-wrapper {
+    padding: 0;
+    overflow: visible;
+  }
+
+  .page {
+    margin: 0;
+    box-shadow: none;
+    width: 210mm;
+    height: 297mm;
+    page-break-after: always;
+  }
+
+  .page:last-child {
+    page-break-after: auto;
+  }
+
+  .download-container {
+    display: none !important;
+  }
+}
+
+@page {
+  size: A4;
+  margin: 0;
+}
